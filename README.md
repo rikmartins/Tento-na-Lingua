@@ -31,10 +31,10 @@ Respeita `prefers-reduced-motion` (sem animações; no Medidor de coragem as got
 ## Dados do negócio (já na página)
 - WhatsApp: +351 968 404 240 (`NUMERO` no script e links `wa.me` com mensagem pré-escrita)
 - Frascos de 100 ml: 1 por 7 €, 2 por 12 € (6 € cada). Quem traz o frasco vazio tem 2 € de desconto (recargas em São Brás de Alportel, com marcação por WhatsApp).
+- Ingredientes: malaguetas vermelhas, óleo vegetal, água, vinagre de sidra, alho, sal, tomilho, glutamato monossódico (E621). Alergénios: sulfitos.
 - Depois de aberto, conservar no fresco.
 
 ## Por fazer
-- Ingredientes e alergénios (obrigatório na venda de alimentos): está "a definir" na página.
 - Decidir entregas/portes (levantamento, entrega local, envio).
 - Fotografia real de frasco com fundo liso e o logótipo em vetor (SVG/PDF) para zoom mais nítido.
 - Textos das frases ("Tem tento na língua", etc.) e "Feito à mão"/"Em São Brás" são propostas, confirmar com os donos.
