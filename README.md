@@ -16,9 +16,17 @@ O `nginx.conf` comprime o texto, põe imagens e vídeos em cache 7 dias e obriga
 1. `#boca` — o scroll faz zoom (34x) para dentro da boca do logótipo e fica tudo preto.
 2. `#frase` — três frases entram uma a uma; o tamanho da letra ajusta-se à largura do ecrã (`ajusta()`).
 3. `#palco` — o scroll controla o vídeo do enchimento do frasco: 44 imagens em `media/frames/` desenhadas num `<canvas>` (scrubbing).
-4. `.atar` — vídeo das etiquetas, a tocar sozinho e sem som quando aparece no ecrã (`media/etiquetas.mp4`).
-5. `.info` — preços, recarga, onde provar, Instagram e mapa. Botão fixo de WhatsApp em baixo (`#wa`).
-Respeita `prefers-reduced-motion` (sem animações).
+4. `#cora` — **Coragómetro**: cada gota (toque no frasco, botão, ou abanar o telemóvel) cai na língua e a cara aquece:
+   o fundo passa de branco a vermelho escuro, aparece suor, fumo e a cara treme. 10 gotas no máximo, "Beber água" recomeça,
+   "Desafiar alguém" partilha o resultado (partilha do telemóvel ou WhatsApp). Cara em `media/cara.webp` (logótipo sem fundo).
+   Abanar: no iPhone (e Chrome recente) o browser pede autorização ao primeiro toque no frasco; só funciona em HTTPS.
+5. `.atar` — vídeo das etiquetas, a tocar sozinho e sem som quando aparece no ecrã (`media/etiquetas.mp4`).
+6. `.info` — preços, recarga, onde provar, Instagram e mapa. Botão fixo de WhatsApp em baixo (`#wa`).
+
+Som (`#som`, botão redondo no canto, desligado por defeito): sons gerados no browser (Web Audio, sem ficheiros):
+"toc" quando a rolha entra no frasco (imagem 31 do enchimento), "plic" de cada gota, chiar a partir da 6.ª gota e "gole" ao beber água.
+No Android as gotas também vibram.
+Respeita `prefers-reduced-motion` (sem animações; no Coragómetro as gotas aparecem logo na língua).
 
 ## Dados do negócio (já na página)
 - WhatsApp: +351 968 404 240 (`NUMERO` no script e links `wa.me` com mensagem pré-escrita)
@@ -31,6 +39,7 @@ Respeita `prefers-reduced-motion` (sem animações).
 - Decidir entregas/portes (levantamento, entrega local, envio).
 - Fotografia real de frasco com fundo liso e o logótipo em vetor (SVG/PDF) para zoom mais nítido.
 - Textos das frases ("Tem tento na língua", etc.) e "Feito à mão"/"Em São Brás" são propostas, confirmar com os donos.
+- Frases do Coragómetro (`frases` no script: "Morno como o mar em maio", "Mais quente que agosto em Faro"…) também são propostas.
 - Quando houver domínio: pôr o endereço completo em `og:image` (ex.: `https://tentonalingua.pt/media/og.jpg`) para a pré-visualização no WhatsApp/Instagram ser fiável, e acrescentar `og:url`.
 - Incorporar mapa (Google Maps embed) em vez do botão.
 - Fontes: Oswald e Source Sans 3 (Google Fonts); ícones Font Awesome 6.5.2 (cdnjs).

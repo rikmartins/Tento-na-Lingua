@@ -47,6 +47,97 @@ h2,.big{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transf
 <div class="leg big">Enchido à mão</div><div class="leg big">Em São Brás</div><div class="leg big">Prova, se tens coragem</div>
 </div></section>
 
+<style>
+#cora{background:#fff;color:var(--ink);padding:44px 20px 64px;text-align:center;overflow:hidden;transition:background-color .6s,color .6s;--pim:var(--sauce)}
+#cora.medio{--pim:var(--ink)}
+#cora.quente{color:var(--paper);--pim:#ffd23f}
+#cora .eti{font:700 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.14em;margin:0 0 6px;color:var(--pim)}
+#veredito{font-size:clamp(30px,8.5vw,50px);min-height:2.15em;display:flex;align-items:center;justify-content:center;max-width:12em;margin:0 auto}
+#sub{margin:4px auto 0;max-width:28em;min-height:3.1em}
+.mesa{position:relative;width:min(84vw,400px);margin:6px auto 0;padding-top:128px}
+#frasco{position:absolute;top:0;left:41%;width:84px;height:134px;margin-left:-42px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2}
+#frasco:focus-visible{outline:3px solid var(--pim);outline-offset:4px;border-radius:12px}
+#frasco .inclina{position:absolute;inset:0;transform:rotate(163deg)}
+#frasco svg{display:block;width:100%;height:100%}
+#frasco .bico{position:absolute;left:50%;top:4%;width:2px;height:2px}
+#frasco.sacode{animation:sacode .32s ease-out}
+@keyframes sacode{25%{transform:translateY(-8px) rotate(-9deg)}55%{transform:translateY(5px) rotate(7deg)}80%{transform:rotate(-3deg)}}
+.cara{position:relative}
+.cara img{display:block;width:100%;height:auto}
+.cara.treme{animation:treme .11s linear infinite}
+.cara.treme.forte{animation-duration:.07s}
+@keyframes treme{25%{transform:translate(1.5px,-1px)}50%{transform:translate(-1.5px,1px)}75%{transform:translate(1px,1.5px)}}
+.gota{position:absolute;left:0;top:0;width:15px;height:15px;margin:-7px 0 0 -7px;background:var(--sauce);border:2px solid var(--ink);border-radius:0 50% 50% 50%;pointer-events:none;z-index:3}
+.mancha{position:absolute;translate:-50% -50%;background:radial-gradient(circle at 35% 30%,#ffa257,var(--sauce) 55%,#b8360a);border:2px solid var(--ink);animation:pinga .35s ease-out}
+@keyframes pinga{0%{scale:.2}60%{scale:1.2 .85}100%{scale:1}}
+.suor{position:absolute;width:14px;height:19px;translate:-50% 0;background:#e6f6ff;border:2px solid var(--ink);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;opacity:0;transition:opacity .4s}
+.suor.on{opacity:1;animation:escorre 1.7s ease-in infinite}
+@keyframes escorre{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+#fumo{position:absolute;left:50%;top:40%;width:0;height:0;opacity:0;transition:opacity .6s}
+#fumo span{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);animation:sobe 2.2s ease-out infinite}
+#fumo span:nth-child(2){left:-70px;animation-delay:.7s}
+#fumo span:nth-child(3){left:14px;animation-delay:1.4s}
+@keyframes sobe{0%{transform:translateY(0) scale(.5);opacity:0}25%{opacity:1}100%{transform:translateY(-150px) scale(2.4);opacity:0}}
+.escala{display:flex;justify-content:center;gap:6px;margin:22px 0 4px;font-size:24px}
+.escala i{opacity:.2;transition:opacity .3s,color .3s,transform .3s}
+.escala i.on{opacity:1;color:var(--pim);transform:rotate(-12deg) scale(1.1)}
+.conta{margin:0 0 18px;font-weight:600}
+.botoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:420px;margin:0 auto}
+.botoes button,.botoes a{flex:1 1 170px;padding:13px 8px;border-radius:10px;font:700 18px Oswald,sans-serif;text-transform:uppercase;cursor:pointer;text-decoration:none;text-align:center;border:3px solid currentColor;background:transparent;color:inherit}
+.botoes .forte{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#cora.quente .botoes .forte{border-color:var(--paper)}
+.botoes button:disabled{opacity:.45;cursor:default}
+.botoes :focus-visible{outline:3px solid var(--pim);outline-offset:3px}
+.botoes button i,.botoes a i{margin-right:6px}
+#fim{margin-top:10px}
+.som-cora{margin-top:14px;background:none;border:0;color:inherit;font:600 16px "Source Sans 3",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+@media (prefers-reduced-motion:reduce){#fumo{display:none}}
+</style>
+<section id="cora" aria-labelledby="veredito">
+<p class="eti">Coragómetro</p>
+<div aria-live="polite"><h2 id="veredito">Quantas gotas aguentas?</h2><p id="sub">Toca no frasco. Uma gota de cada vez.</p></div>
+<div class="mesa" id="mesa">
+  <button id="frasco" type="button" aria-label="Deitar uma gota"><span class="inclina">
+    <svg viewBox="0 0 100 160" aria-hidden="true">
+      <defs>
+        <clipPath id="vidro"><path d="M38 12h24v24c0 9 26 11 28 24v88q0 8-8 8H18q-8 0-8-8V60c2-13 28-15 28-24z"/></clipPath>
+        <clipPath id="rotulo"><circle cx="50" cy="104" r="20"/></clipPath>
+        <linearGradient id="molhoG" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".55" stop-color="#ee560c"/><stop offset="1" stop-color="#c2400a"/></linearGradient>
+      </defs>
+      <rect x="0" y="10" width="100" height="122" fill="url(#molhoG)" clip-path="url(#vidro)"/>
+      <path d="M38 12h24v24c0 9 26 11 28 24v88q0 8-8 8H18q-8 0-8-8V60c2-13 28-15 28-24z" fill="rgba(255,255,255,.18)" stroke="#0d0b0a" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="34" y="5" width="32" height="9" rx="3" fill="#fff" fill-opacity=".5" stroke="#0d0b0a" stroke-width="3"/>
+      <path d="M17 66v74" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="50" cy="104" r="24" fill="#dcc29a" stroke="#0d0b0a" stroke-width="2"/>
+      <image href="media/icon-180.png" x="30" y="84" width="40" height="40" clip-path="url(#rotulo)" style="mix-blend-mode:multiply"/>
+    </svg>
+    <span class="bico"></span>
+  </span></button>
+  <div class="cara" id="cara">
+    <img src="media/cara.webp" width="659" height="572" alt="" loading="lazy">
+    <div id="molho"></div>
+    <span class="suor" data-de="3" style="left:30%;top:18%"></span>
+    <span class="suor" data-de="4" style="left:69%;top:18%;animation-delay:.6s"></span>
+    <span class="suor" data-de="5" style="left:27%;top:30%;animation-delay:1.1s"></span>
+    <span class="suor" data-de="6" style="left:73%;top:29%;animation-delay:.3s"></span>
+    <span class="suor" data-de="7" style="left:40%;top:9%;animation-delay:.9s"></span>
+    <span class="suor" data-de="9" style="left:60%;top:9%;animation-delay:1.4s"></span>
+    <div id="fumo" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="escala" id="escala" aria-hidden="true"></div>
+<p class="conta"><b id="conta">0</b> de 10 gotas</p>
+<div class="botoes">
+  <button id="gota" class="forte" type="button"><i class="fa-solid fa-droplet" aria-hidden="true"></i>Mais uma gota</button>
+  <button id="agua" type="button" disabled><i class="fa-solid fa-glass-water" aria-hidden="true"></i>Beber água</button>
+</div>
+<div class="botoes" id="fim" hidden>
+  <button id="desafia" type="button"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i>Desafiar alguém</button>
+  <a href="#escolhe"><i class="fa-solid fa-pepper-hot" aria-hidden="true"></i>Quero um frasco</a>
+</div>
+<button class="som-cora" type="button" aria-pressed="false">Ligar o som</button>
+</section>
+
 <style>.atar{padding:56px 20px;text-align:center}.atar h2{font-size:40px;margin-bottom:20px;color:var(--hot)}.atar video{display:block;margin:auto;width:100%;max-width:420px;border-radius:14px;aspect-ratio:9/16;background:#000}</style>
 <section class="atar"><h2>Um a um</h2>
 <video id="etq" src="media/etiquetas.mp4" poster="media/etiquetas.jpg" muted loop playsinline preload="metadata" aria-label="Etiquetas a serem atadas à mão nos frascos"></video></section>
@@ -54,7 +145,7 @@ h2,.big{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transf
 <style>.info{background:var(--paper);color:var(--ink);padding:56px 20px 130px}.info .in{max-width:640px;margin:0 auto}.info h2{font-size:34px;margin:0 0 12px}.info p{margin:0 0 40px}.info p:last-child{margin:0}</style>
 <section class="info"><div class="in">
 <h2>Onde pôr o tento</h2><p>Frango assado na brasa, bifanas, marisco, peixe grelhado e petiscos.</p>
-<h2>Escolhe os teus</h2>
+<h2 id="escolhe">Escolhe os teus</h2>
 <style>.pack{display:flex;justify-content:space-between;align-items:center;border:3px solid var(--ink);border-radius:10px;padding:14px 16px;margin-bottom:12px;color:var(--ink);text-decoration:none;font:700 22px Oswald,sans-serif;text-transform:uppercase}.pack span{text-align:right}.pack small{display:block;font:600 15px "Source Sans 3",sans-serif;text-transform:none}.pack:focus-visible{outline:3px solid var(--sauce);outline-offset:3px}</style>
 <a class="pack" target="_blank" rel="noopener" href="https://wa.me/351968404240?text=Ol%C3%A1%21%20Quero%20encomendar%201%20frasco%20de%20Tento%20na%20L%C3%ADngua%20%287%E2%82%AC%29."><b>1 frasco</b><span><b>7€</b><small>7€ cada</small></span></a>
 <a class="pack" target="_blank" rel="noopener" href="https://wa.me/351968404240?text=Ol%C3%A1%21%20Quero%20encomendar%202%20frascos%20de%20Tento%20na%20L%C3%ADngua%20%2812%E2%82%AC%29."><b>2 frascos</b><span><b>12€</b><small>6€ cada</small></span></a>
@@ -71,9 +162,36 @@ h2,.big{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transf
 <style>#wa{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:var(--ink);color:var(--paper);border:2px solid var(--paper);border-radius:40px;text-align:center;padding:12px;text-decoration:none;font:700 19px Oswald,sans-serif;text-transform:uppercase}#wa:focus-visible{outline:3px solid var(--hot);outline-offset:3px}</style>
 <a id="wa" target="_blank" rel="noopener" href="https://wa.me/351968404240">Encomendar pelo WhatsApp</a>
 
+<style>#som{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:10;width:46px;height:46px;border-radius:50%;border:2px solid var(--paper);background:rgba(13,11,10,.78);color:var(--paper);font-size:18px;cursor:pointer;display:grid;place-items:center}#som:focus-visible{outline:3px solid var(--hot);outline-offset:3px}</style>
+<button id="som" type="button" aria-pressed="false" aria-label="Ligar o som"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
+
 <script>
 var NUMERO = "351968404240";
 document.getElementById("wa").href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent("Olá! Quero encomendar o piri-piri Tento na Língua.");
+
+// Som (desligado por defeito; sons gerados no browser, sem ficheiros)
+var som=(function(){
+  var ctx=null, ligado=false;
+  function env(g,t,a,v,d){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+d)}
+  function ruido(d){var b=ctx.createBuffer(1,(ctx.sampleRate*d)|0,ctx.sampleRate),c=b.getChannelData(0);for(var i=0;i<c.length;i++)c[i]=Math.random()*2-1;var s=ctx.createBufferSource();s.buffer=b;return s}
+  function tom(t,f0,f1,dur,vol,tipo){var o=ctx.createOscillator(),g=ctx.createGain();o.type=tipo||"sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.7);env(g,t,.004,vol,dur);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.02)}
+  function sopro(t,dur,vol,tipo,freq,q){var n=ruido(dur),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type=tipo;f.frequency.value=freq;f.Q.value=q||1;env(g,t,.01,vol,dur);n.connect(f);f.connect(g);g.connect(ctx.destination);n.start(t)}
+  var sons={
+    plic:function(t,f){f=f||1;tom(t,1500*f,360*f,.13,.32)},
+    toc:function(t){tom(t,240,85,.12,.55);sopro(t,.04,.3,"bandpass",1900,1.4)},
+    chia:function(t,v){sopro(t,.7,v,"highpass",2600)},
+    gole:function(t){for(var k=0;k<3;k++)tom(t+k*.22,330,140,.16,.28)}
+  };
+  var botoes=[];
+  function mostra(){botoes.forEach(function(b){b.setAttribute("aria-pressed",ligado);if(b.id==="som"){b.setAttribute("aria-label",ligado?"Desligar o som":"Ligar o som");b.firstElementChild.className="fa-solid "+(ligado?"fa-volume-high":"fa-volume-xmark")}else b.textContent=ligado?"Desligar o som":"Ligar o som"})}
+  function liga(v){
+    if(v&&!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ctx=new AC()}
+    ligado=v; if(v&&ctx.state!=="running")ctx.resume(); mostra(); if(v)toca("plic");
+  }
+  function toca(nome,a){if(ligado&&ctx)sons[nome](ctx.currentTime+.01,a)}
+  document.querySelectorAll("#som,.som-cora").forEach(function(b){botoes.push(b);b.addEventListener("click",function(){liga(!ligado)})});
+  return {toca:toca};
+})();
 var tela=document.getElementById("enche").getContext("2d"), imgs=[], atual=0;
 function quadro(n){atual=n;var i=imgs[n];if(i&&i.complete&&i.naturalWidth)tela.drawImage(i,0,0,540,960)}
 var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,7 +215,7 @@ else new IntersectionObserver(function(e){ if(e[0].isIntersecting) etq.play().ca
   var logo=$("logo"), tapa=$("tapa"), dica=$("dica");
   var legs=document.querySelectorAll(".leg"), linhas=document.querySelectorAll("[data-x]");
   function prog(id){var r=$(id).getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
-  var pedido=false;
+  var pedido=false, ultimoF=null;
   function desenha(){
     pedido=false;
     var a=prog("boca"), z=Math.pow(34,a);
@@ -114,12 +232,124 @@ else new IntersectionObserver(function(e){ if(e[0].isIntersecting) etq.play().ca
       l.style.transform="translateX("+(d*(1-e)*30)+"vw)"; l.style.opacity=e;
     });
     var c=prog("palco");
-    quadro(Math.min(43,Math.floor(c/0.85*44)));
+    var f=Math.min(43,Math.floor(c/0.85*44));
+    if(ultimoF!==null&&ultimoF<31&&f>=31)som.toca("toc"); // a rolha entra no frasco
+    ultimoF=f; quadro(f);
     legs.forEach(function(l,i){l.style.opacity=Math.max(0,1-Math.abs(c*3-i-0.5)*1.8)});
   }
   function pede(){if(!pedido){pedido=true;requestAnimationFrame(desenha)}}
   addEventListener("scroll",pede,{passive:true}); addEventListener("resize",pede);
   desenha();
+})();
+// Coragómetro: cada gota aquece a cara; toca no frasco, carrega no botão ou abana o telemóvel
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var sec=$("cora"), mesa=$("mesa"), frasco=$("frasco"), bico=frasco.querySelector(".bico"), cara=$("cara"), molho=$("molho");
+  var veredito=$("veredito"), sub=$("sub"), conta=$("conta"), escala=$("escala"), bGota=$("gota"), bAgua=$("agua"), fim=$("fim");
+  var suores=cara.querySelectorAll(".suor"), fumo=$("fumo");
+  var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches, toque=matchMedia("(pointer: coarse)").matches;
+  var MAX=10, n=0, aCair=0, ronda=0;
+  var cores=["#ffffff","#fff1e2","#ffe0c2","#ffc897","#ffab66","#ff8a3a","#ee560c","#d8400b","#bf2a0b","#a3170c","#7d0b0b"];
+  var frases=[
+    ["Quantas gotas aguentas?", toque?"Toca no frasco. Depois, abana o telemóvel.":"Clica no frasco. Uma gota de cada vez."],
+    ["Morno como o mar em maio.","Isto ainda é só tempero."],
+    ["Já se sente qualquer coisa.","Os lábios começam a dar sinal."],
+    ["Calor de São Brás ao meio-dia.","Primeira gota de suor."],
+    ["Pedes água?","Não adianta. Mas está ali o botão."],
+    ["Mais quente que agosto em Faro.","Já ninguém te chama fraco."],
+    ["Os olhos choram, a boca pede mais.","É assim que se começa."],
+    ["Língua em brasa.","Até o frango assado tem medo de ti."],
+    ["Já não tens tento na língua.","A partir daqui é por tua conta."],
+    ["Isto já é falta de juízo.","Só mais uma e és lenda."],
+    ["Lenda do Algarve.","Mostra a língua: tira uma foto e marca @tentonalingua.pt."]
+  ];
+  for(var k=0;k<MAX;k++){var p=document.createElement("i");p.className="fa-solid fa-pepper-hot";escala.appendChild(p)}
+  var pims=escala.children;
+
+  function vibra(p){ // o browser só deixa vibrar depois de a pessoa tocar na página
+    var u=navigator.userActivation; if(!navigator.vibrate||(u&&!u.hasBeenActive))return;
+    try{navigator.vibrate(p)}catch(e){}
+  }
+  function mostra(){
+    sec.style.backgroundColor=cores[n];
+    sec.classList.toggle("medio",n>=5&&n<8); sec.classList.toggle("quente",n>=8);
+    veredito.textContent=frases[n][0]; sub.textContent=frases[n][1];
+    conta.textContent=n;
+    for(var i=0;i<MAX;i++)pims[i].classList.toggle("on",i<n);
+    suores.forEach(function(s){s.classList.toggle("on",n>=+s.dataset.de)});
+    fumo.style.opacity=n<5?0:Math.min(1,(n-4)/5);
+    if(!calmo){cara.classList.toggle("treme",n>=8);cara.classList.toggle("forte",n>=10)}
+    bGota.disabled=n+aCair>=MAX; bAgua.disabled=n===0; fim.hidden=n===0;
+    bGota.lastChild.textContent=n>=MAX?"Chega!":(n===0?"Deitar uma gota":"Mais uma gota");
+  }
+  function cai(alvo,r){
+    if(r!==ronda||n>=MAX)return;
+    n++;
+    var m=document.createElement("span"), t=18+Math.random()*12;
+    m.className="mancha"; m.style.left=alvo.x+"%"; m.style.top=alvo.y+"%";
+    m.style.width=t+"px"; m.style.height=(t*(.75+Math.random()*.35))+"px";
+    m.style.borderRadius=[50+rnd(15),50+rnd(15),50+rnd(15),50+rnd(15)].join("% ")+"%";
+    molho.appendChild(m);
+    som.toca("plic",.9+Math.random()*.3);
+    if(n>=6)som.toca("chia",.015*(n-5));
+    vibra(n<8?25:[40,30,70]);
+    mostra();
+  }
+  function rnd(a){return Math.round((Math.random()*2-1)*a)}
+  function gota(){
+    if(n+aCair>=MAX)return;
+    var alvo={x:35+Math.random()*12,y:55+Math.random()*24}, r=ronda;
+    if(calmo){cai(alvo,r);return}
+    frasco.classList.remove("sacode"); void frasco.offsetWidth; frasco.classList.add("sacode");
+    aCair++; bGota.disabled=n+aCair>=MAX;
+    var mr=mesa.getBoundingClientRect(), br=bico.getBoundingClientRect(), cr=cara.getBoundingClientRect();
+    var x0=br.left+br.width/2-mr.left, y0=br.top+br.height/2-mr.top;
+    var x1=cr.left-mr.left+cr.width*alvo.x/100, y1=cr.top-mr.top+cr.height*alvo.y/100;
+    var d=document.createElement("span"); d.className="gota"; mesa.appendChild(d);
+    var a=d.animate([
+      {transform:"translate("+x0+"px,"+y0+"px) rotate(45deg) scale(.3)"},
+      {transform:"translate("+x0+"px,"+(y0+10)+"px) rotate(45deg) scale(1)",offset:.2},
+      {transform:"translate("+x1+"px,"+y1+"px) rotate(45deg) scale(1)"}
+    ],{duration:520,easing:"cubic-bezier(.45,0,1,1)",fill:"forwards"});
+    a.onfinish=function(){d.remove();if(r===ronda)aCair=Math.max(0,aCair-1);cai(alvo,r)};
+  }
+  function agua(){
+    ronda++; n=0; aCair=0; molho.innerHTML="";
+    mesa.querySelectorAll(".gota").forEach(function(g){g.remove()});
+    som.toca("gole"); mostra();
+  }
+  frasco.addEventListener("click",function(){ativaAbanar();gota()});
+  bGota.addEventListener("click",function(){ativaAbanar();gota()});
+  bAgua.addEventListener("click",agua);
+
+  $("desafia").addEventListener("click",function(){
+    var url=location.origin+location.pathname;
+    var txt="Aguentei "+n+(n===1?" gota":" gotas")+" de Tento na Língua 🌶️ E tu, aguentas mais?";
+    if(navigator.share)navigator.share({title:"Tento na Língua",text:txt,url:url}).catch(function(){});
+    else window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+url),"_blank","noopener");
+  });
+
+  // Abanar o telemóvel = mais uma gota (só com a secção à vista)
+  var visivel=false, ultima=0, antes=null;
+  if("IntersectionObserver" in window)new IntersectionObserver(function(e){visivel=e[0].isIntersecting},{threshold:.5}).observe(mesa);
+  function mexe(e){
+    if(!visivel)return;
+    var a=e.acceleration, forca=0;
+    if(a&&a.x!=null)forca=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+    else{var g=e.accelerationIncludingGravity;if(!g||g.x==null)return;
+      if(antes)forca=Math.sqrt(Math.pow(g.x-antes.x,2)+Math.pow(g.y-antes.y,2)+Math.pow(g.z-antes.z,2));
+      antes={x:g.x,y:g.y,z:g.z}}
+    var t=Date.now(); if(forca>15&&t-ultima>450){ultima=t;gota()}
+  }
+  // iPhone (e Chrome recente) pedem autorização para ler o movimento: pede-se no primeiro toque
+  var pedeMov=window.DeviceMotionEvent&&typeof DeviceMotionEvent.requestPermission==="function", ativo=false;
+  function ativaAbanar(){
+    if(ativo||!toque||!window.DeviceMotionEvent)return; ativo=true;
+    if(pedeMov)DeviceMotionEvent.requestPermission().then(function(r){if(r==="granted")addEventListener("devicemotion",mexe)}).catch(function(){});
+    else addEventListener("devicemotion",mexe);
+  }
+  if(!pedeMov)ativaAbanar();
+  mostra();
 })();
 </script>
 </body>
