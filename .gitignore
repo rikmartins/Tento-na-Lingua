@@ -1,0 +1,10 @@
+# Configuração local do Claude Code
+.claude/
+
+# Material original dos donos (vídeos com som): fica só neste computador, o repositório é público
+originais/
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini
