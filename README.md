@@ -31,13 +31,14 @@ Respeita `prefers-reduced-motion` (sem animações; no Medidor de coragem as got
 ## Dados do negócio (já na página)
 - WhatsApp: +351 968 404 240 (`NUMERO` no script e links `wa.me` com mensagem pré-escrita)
 - Frascos de 100 ml: 1 por 7 €, 2 por 12 € (6 € cada). Quem traz o frasco vazio tem 2 € de desconto (recargas em São Brás de Alportel, com marcação por WhatsApp).
-- Ingredientes: malaguetas vermelhas, óleo vegetal, água, vinagre de sidra, alho, sal, tomilho, glutamato monossódico (E621). Alergénios: sulfitos.
+- Ingredientes: malaguetas vermelhas, óleo vegetal, água, vinagre de sidra (sulfitos), alho, sal, tomilho, glutamato monossódico (E621). Alergénios: sulfitos.
 - Depois de aberto, conservar no fresco.
 
 ## Por fazer
 - Decidir entregas/portes (levantamento, entrega local, envio).
 - Fotografia real de frasco com fundo liso e o logótipo em vetor (SVG/PDF) para zoom mais nítido.
 - Textos das frases ("Tem tento na língua", etc.) e "Feito à mão"/"Em São Brás" são propostas, confirmar com os donos.
+- Confirmar com os donos que os sulfitos vêm do vinagre de sidra (na página está "vinagre de sidra (**sulfitos**)"; o alergénio tem de estar destacado na lista de ingredientes, também no rótulo).
 - Frases do Medidor de coragem (`frases` no script: "Morno como o mar em maio", "Mais quente que agosto em Faro"…) também são propostas.
 - Quando houver domínio: pôr o endereço completo em `og:image` (ex.: `https://tentonalingua.pt/media/og.jpg`) para a pré-visualização no WhatsApp/Instagram ser fiável, e acrescentar `og:url`.
 - Incorporar mapa (Google Maps embed) em vez do botão.
