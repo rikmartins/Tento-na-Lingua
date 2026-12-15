@@ -21,7 +21,7 @@ O `nginx.conf` comprime o texto, põe imagens e vídeos em cache 7 dias e obriga
    "Desafiar alguém" partilha o resultado (partilha do telemóvel ou WhatsApp). Cara em `media/cara.webp` (logótipo sem fundo).
    Abanar: no iPhone (e Chrome recente) o browser pede autorização ao primeiro toque no frasco; só funciona em HTTPS.
 5. `.atar` — vídeo das etiquetas, a tocar sozinho e sem som quando aparece no ecrã (`media/etiquetas.mp4`).
-6. `.info` — preços, recarga, onde provar, Instagram e mapa. Botão fixo de WhatsApp em baixo (`#wa`).
+6. `.info` — preços, recarga, contactos (WhatsApp, Instagram) e mapa. Botão fixo de WhatsApp em baixo (`#wa`).
 
 Som (`#som`, botão redondo no canto, desligado por defeito): sons gerados no browser (Web Audio, sem ficheiros):
 "toc" quando a rolha entra no frasco (imagem 31 do enchimento), "plic" de cada gota, chiar a partir da 6.ª gota e "gole" ao beber água.
@@ -32,7 +32,6 @@ Respeita `prefers-reduced-motion` (sem animações; no Coragómetro as gotas apa
 - WhatsApp: +351 968 404 240 (`NUMERO` no script e links `wa.me` com mensagem pré-escrita)
 - Frascos de 50 ml: 1 por 7 €, 2 por 12 € (6 € cada), 3 por 15 € (5 € cada). Recarga: 4 €, em São Brás de Alportel, com marcação por WhatsApp.
 - Depois de aberto, conservar no fresco.
-- Onde provar: restaurante Tasca da Zabel, São Bartolomeu de Messines.
 
 ## Por fazer
 - Ingredientes e alergénios (obrigatório na venda de alimentos): está "a definir" na página.
